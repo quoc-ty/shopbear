@@ -1,0 +1,37 @@
+﻿services:
+  user-service:
+    build:
+      context: ..
+      dockerfile: services/user-service/Dockerfile
+    environment:
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:postgresql://user-db:5432/shopbear_user
+      SPRING_DATASOURCE_USERNAME: ${USER_DB_USERNAME:-shopbear}
+      SPRING_DATASOURCE_PASSWORD: ${USER_DB_PASSWORD:-shopbear}
+      SHOPBEAR_JWT_SECRET: ${SHOPBEAR_JWT_SECRET:?Set SHOPBEAR_JWT_SECRET in your environment}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+    ports:
+      - "8081:8081"
+    depends_on:
+      user-db:
+        condition: service_healthy
+
+  user-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shopbear_user
+      POSTGRES_USER: ${USER_DB_USERNAME:-shopbear}
+      POSTGRES_PASSWORD: ${USER_DB_PASSWORD:-shopbear}
+    ports:
+      - "5433:5432"
+    volumes:
+      - user-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${USER_DB_USERNAME:-shopbear} -d shopbear_user"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  user-db-data:

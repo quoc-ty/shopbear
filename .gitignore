@@ -307,3 +307,6 @@ application.properties
 
 # Keep the example/template file tracked
 !application.properties.example
+# Local environment secrets
+.env
+!.env.example

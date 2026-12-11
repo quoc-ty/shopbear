@@ -1,0 +1,26 @@
+.site-header {
+  padding: var(--space-3) var(--page-padding-inline);
+}
+
+.brand {
+  color: var(--color-brand);
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.brand:focus-visible {
+  border-radius: 0.125rem;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.home-page {
+  padding: var(--space-4) var(--page-padding-inline);
+}
+
+.home-page h1 {
+  color: var(--color-brand);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}

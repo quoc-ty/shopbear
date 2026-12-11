@@ -8,7 +8,7 @@ ShopBear is a food delivery platform organized as a monorepo. Each backend domai
 - `services/catalog-service`: planned restaurant and menu catalog
 - `services/fulfillment-service`: planned order fulfillment and delivery operations
 - `services/commerce-service`: planned cart, pricing, checkout, and payment orchestration
-- `frontend`: frontend application placeholder
+- `frontend`: React 19 / Vite 8 application scaffold; feature UI and API integration are still to be implemented
 - `infrastructure`: local system orchestration and shared infrastructure configuration
 
 Each service owns its code and data. Do not make one service read or write another service's database directly. Clients should use a stable public API entry point; an API gateway/reverse proxy can be added when there are multiple running services.
@@ -42,5 +42,17 @@ Authentication endpoints remain under `/auth` for compatibility:
 - `POST /auth/login`
 - `POST /auth/refresh`
 
-The service currently has no API gateway and no frontend implementation yet.
+## Run the frontend
+
+Requirements: Node.js and npm.
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Vite serves the app at `http://localhost:5173` by default. The current page is a minimal ShopBear home page; the frontend package also provides `npm run build`, `npm run lint`, and `npm run preview`. API auth is available at `http://localhost:8081`; there is no Vite proxy yet.
+
+The repository has no API gateway. The frontend defaults to the user service URL and supports a `VITE_API_BASE_URL` override, but it does not call backend endpoints yet. See [`document/architecture-and-usage.md`](document/architecture-and-usage.md) for the frontend source layout and feature structure.
 

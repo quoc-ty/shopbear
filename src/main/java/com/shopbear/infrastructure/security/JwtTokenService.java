@@ -10,4 +10,6 @@ public interface JwtTokenService {
     Long extractIdentityId(String token);
 
     boolean isValid(String token);
+
+    TokenType extractTokenType(String token);
 }

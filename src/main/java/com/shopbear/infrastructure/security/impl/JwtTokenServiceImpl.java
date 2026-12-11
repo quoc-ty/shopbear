@@ -2,6 +2,7 @@ package com.shopbear.infrastructure.security.impl;
 
 import com.shopbear.identity.entity.IdentityType;
 import com.shopbear.infrastructure.security.JwtTokenService;
+import com.shopbear.infrastructure.security.TokenType;
 import io.jsonwebtoken.Jwts;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
         return Jwts.builder()
                 .subject(String.valueOf(identityId)) // sub = ID của Identity.
                 .claim("type", type.name()) // type = loại Identity, ví dụ CUSTOMER.
+                .claim("token_type", TokenType.ACCESS.name())
                 .issuedAt(Date.from(now)) // iat = thời điểm token được tạo.
                 .expiration(Date.from(expiration)) // exp = thời điểm token hết hạn.
                 .signWith(secretKey) // Ký token bằng SecretKey.
@@ -44,6 +46,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
 
         return Jwts.builder()
                 .subject(String.valueOf(identityId)) // sub = ID của Identity.
+                .claim("token_type",TokenType.REFRESH.name())
                 .id(UUID.randomUUID().toString()) // jti = ID duy nhất cho mỗi Refresh Token.
                 .signWith(secretKey) // Ký token bằng SecretKey.
                 .compact(); // Chuyển JWT thành String.
@@ -79,6 +82,17 @@ public class JwtTokenServiceImpl implements JwtTokenService {
             // Token không hợp lệ hoặc đã hết hạn.
             return false;
         }
+    }
+
+    @Override
+    public TokenType extractTokenType(String token) {
+        String tokenType = Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("token_type",String.class);
+        return TokenType.valueOf(tokenType);
     }
 }
 
